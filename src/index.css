@@ -1,0 +1,115 @@
+:root {
+  font-family: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f4f4;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+
+.profile-card-expanded {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 12%);
+}
+
+.profile-card-avatar,
+.profile-card-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.profile-card-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.profile-card-blur,
+.profile-card-details {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.profile-card-blur {
+  height: 50%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 20%) 18%,
+    #000 80%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 20%) 18%,
+    #000 80%,
+    #000 100%
+  );
+}
+
+.profile-card-shade {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 38%) 0%,
+    rgb(0 0 0 / 20%) 20%,
+    transparent 35%
+  );
+  pointer-events: none;
+}
+
+.profile-card-details {
+  z-index: 2;
+  padding: 28px 24px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.profile-card-name {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
+}
+
+.profile-card-badge {
+  width: 19px;
+}
+
+.profile-card-role {
+  margin: 7px 0 0;
+  font-size: 15px;
+  line-height: 1.2;
+  opacity: 0.7;
+}
